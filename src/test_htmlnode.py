@@ -1,7 +1,7 @@
 import unittest
 from htmlnode import HtmlNode
 
-class testHtmlNode:
+class testHtmlNode(unittest.TestCase):
   def test_props_to_html_no_props(self):
     node_without_props = HtmlNode("p", "This is some text", props={})
     self.assertEqual(node_without_props.props_to_html(), "")

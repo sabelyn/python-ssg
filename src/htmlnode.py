@@ -9,7 +9,7 @@ class HtmlNode:
     raise NotImplementedError()
 
   def props_to_html(self) -> str:
-    if self.props is None or self.props.size() == 0:
+    if self.props is None or len(self.props) == 0:
       return ""
     return f" {" ".join(map(lambda i: f"{i[0]}=\"{i[1]}\"", self.props.items()))}"
 
