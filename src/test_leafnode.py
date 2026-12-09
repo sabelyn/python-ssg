@@ -15,5 +15,5 @@ class TestLeafNode(unittest.TestCase):
     self.assertEqual(node.to_html(), "some text")
 
 
-  if __name__ == "__main__":
-    unittest()
+if __name__ == "__main__":
+  unittest.main()

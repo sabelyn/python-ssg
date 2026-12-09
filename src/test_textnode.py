@@ -8,14 +8,14 @@ class TestTextNode(unittest.TestCase):
     node2 = TextNode("This is a text node", TextType.BOLD)
     self.assertEqual(node, node2)
 
-    def test_not_eq(self):
-      node1 = TextNode("test", TextType.TEXT, None)
-      node2 = TextNode("test1", node1.text_type)
-      node3 = TextNode(node1.text, TextType.BOLD)
-      node4 = TextNode(node1.text, node1.text_type, "url")
-      self.assertNotEqual(node1, node2)
-      self.assertNotEqual(node1, node3)
-      self.assertNotEqual(node1, node4)
+  def test_not_eq(self):
+    node1 = TextNode("test", TextType.TEXT, None)
+    node2 = TextNode("test1", node1.text_type)
+    node3 = TextNode(node1.text, TextType.BOLD)
+    node4 = TextNode(node1.text, node1.text_type, "url")
+    self.assertNotEqual(node1, node2)
+    self.assertNotEqual(node1, node3)
+    self.assertNotEqual(node1, node4)
 
   def test_text_node_to_leaf_node_text(self):
     text = TextNode("some text", TextType.TEXT)
