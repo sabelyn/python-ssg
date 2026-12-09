@@ -1,5 +1,4 @@
 import re
-from textnode import TextNode, TextType
 
 base_pattern = r"\[([^\]]*)\]\(([^)]*)\)"
 link_regex = r"(?<!!)" + base_pattern
