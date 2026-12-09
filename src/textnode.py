@@ -1,5 +1,6 @@
 from enum import Enum
 from leafnode import LeafNode
+from splitnodes import split_nodes_by_delimiter, split_image_nodes, split_link_nodes
 
 class TextType(Enum):
   BOLD = "bold"
@@ -39,4 +40,10 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
     case _:
       raise ValueError(f"{text_node.text_type} is not a valid TextType.")
 
-  
+def text_to_text_nodes(text: str) -> list[TextNode]:
+  nodes = split_image_nodes([TextNode(text, TextType.TEXT)])
+  nodes = split_link_nodes(nodes)
+  nodes = split_nodes_by_delimiter(nodes, TextType.CODE, "`")
+  nodes = split_nodes_by_delimiter(nodes, TextType.BOLD, "**")
+  nodes = split_nodes_by_delimiter(nodes, TextType.ITALIC, "_")
+  return nodes
