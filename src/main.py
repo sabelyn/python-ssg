@@ -1,13 +1,18 @@
 import os
 import shutil
+import sys
 from generatepage import generate_pages_r
 
 def main():
+  base_path = "/"
+  if len(sys.argv) > 1:
+    base_path = sys.argv[1]
+  
   copy_static_files()
   template = ""
   with open("template.html", "r") as f:
     template = f.read()
-  generate_pages_r("content", template, "public")
+  generate_pages_r(base_path, "content", template, "docs")
 
 
 def copy_static_files() -> None:
