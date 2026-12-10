@@ -23,7 +23,7 @@ def markdown_to_html(md: str) -> ParentNode:
       case _:
         raise ValueError(f"{type} is not a supported BlockType")
 
-  return ParentNode("body", children)
+  return ParentNode("div", children)
 
 def markdown_to_blocks(md: str) -> list[str]:
   split = md.split("\n\n")

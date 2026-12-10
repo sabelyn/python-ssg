@@ -26,7 +26,7 @@ class TestTextNode(unittest.TestCase):
   def test_text_node_to_html_node_bold(self):
     text = TextNode("some text", TextType.BOLD)
     html = text_node_to_html_node(text)
-    self.assertEqual(html.tag, "strong")
+    self.assertEqual(html.tag, "b")
     self.assertEqual(html.value, "some text")
 
   def test_text_node_to_html_node_code(self):
@@ -38,7 +38,7 @@ class TestTextNode(unittest.TestCase):
   def test_text_node_to_html_node_italic(self):
     text = TextNode("some text", TextType.ITALIC)
     html = text_node_to_html_node(text)
-    self.assertEqual(html.tag, "em")
+    self.assertEqual(html.tag, "i")
     self.assertEqual(html.value, "some text")
 
   def test_text_node_to_html_node_link(self):

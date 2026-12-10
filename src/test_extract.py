@@ -1,5 +1,5 @@
 import unittest
-from extract import extract_markdown_images, extract_markdown_links
+from extract import extract_markdown_images, extract_markdown_links, extract_title
 
 
 class TestExtractMarkdownImages(unittest.TestCase):
@@ -79,6 +79,23 @@ class TestExtractMarkdownLinks(unittest.TestCase):
       "A [link](https://example.com) and an ![image](https://example.com/img.png)"
     )
     self.assertListEqual([("link", "https://example.com")], matches)
+
+
+class TestExtractTitle(unittest.TestCase):
+  def test_simple_title(self):
+    self.assertEqual("Hello", extract_title("# Hello"))
+
+  def test_title_followed_by_content(self):
+    md = "# My Page\n\nSome paragraph text.\n\n## A subheading"
+    self.assertEqual("My Page", extract_title(md))
+
+  def test_no_h1_raises(self):
+    with self.assertRaises(Exception):
+      extract_title("Just a paragraph with no heading")
+
+  def test_h2_is_not_a_title(self):
+    with self.assertRaises(Exception):
+      extract_title("## Not a title")
 
 
 if __name__ == "__main__":

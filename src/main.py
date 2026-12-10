@@ -1,9 +1,11 @@
 import os
 import shutil
+from generatepage import generate_page
 from textnode import TextNode, TextType
 
 def main():
   copy_static_files()
+  generate_page("content/index.md", "template.html", "public/index.html")
 
 
 def copy_static_files() -> None:

@@ -20,7 +20,7 @@ class TestProcessInnerText(unittest.TestCase):
     nodes = process_inner_text("a **bold** and _italic_ with `code`")
     self.assertEqual(
       "".join(n.to_html() for n in nodes),
-      "a <strong>bold</strong> and <em>italic</em> with <code>code</code>",
+      "a <b>bold</b> and <i>italic</i> with <code>code</code>",
     )
 
   def test_link(self):
@@ -62,7 +62,7 @@ class TestMdToHeadingNode(unittest.TestCase):
   def test_heading_with_inline_formatting(self):
     self.assertEqual(
       md_to_heading_node("### Some **bold** text").to_html(),
-      "<h3>Some <strong>bold</strong> text</h3>",
+      "<h3>Some <b>bold</b> text</h3>",
     )
 
 
@@ -82,7 +82,7 @@ class TestMdToOrderedListNode(unittest.TestCase):
     node = md_to_ordered_list_node("1. a _fancy_ item\n2. plain")
     self.assertEqual(
       node.to_html(),
-      "<ol><li>a <em>fancy</em> item</li><li>plain</li></ol>",
+      "<ol><li>a <i>fancy</i> item</li><li>plain</li></ol>",
     )
 
 
@@ -96,7 +96,7 @@ class TestMdToParagraphNode(unittest.TestCase):
   def test_paragraph_with_inline_formatting(self):
     self.assertEqual(
       md_to_paragraph_node("This is **bold** and `code`").to_html(),
-      "<p>This is <strong>bold</strong> and <code>code</code></p>",
+      "<p>This is <b>bold</b> and <code>code</code></p>",
     )
 
 
@@ -116,7 +116,7 @@ class TestMdToQuoteNode(unittest.TestCase):
   def test_inline_formatting(self):
     self.assertEqual(
       md_to_quote_node("> a **bold** quote").to_html(),
-      "<blockquote>a <strong>bold</strong> quote</blockquote>",
+      "<blockquote>a <b>bold</b> quote</blockquote>",
     )
 
 
@@ -140,7 +140,7 @@ class TestMdToUnorderedListNode(unittest.TestCase):
     node = md_to_unordered_list_node("- a **bold** item\n- a [link](/x)")
     self.assertEqual(
       node.to_html(),
-      '<ul><li>a <strong>bold</strong> item</li><li>a <a href="/x">link</a></li></ul>',
+      '<ul><li>a <b>bold</b> item</li><li>a <a href="/x">link</a></li></ul>',
     )
 
 
